@@ -1,111 +1,87 @@
-# nessus-to-clickup-automation
-Nessus → ClickUp Vulnerability Automation
-Overview
+# Nessus → ClickUp Vulnerability Automation
 
-This project demonstrates an automated vulnerability management workflow that integrates Nessus scan results with ClickUp task creation.
-The goal was to replicate an enterprise-style vulnerability tracking process similar to ACAS → ticketing systems used in real security operations.
+## Overview
+This project demonstrates an automated vulnerability management workflow that integrates Nessus scan results with ClickUp task creation. The goal was to replicate an enterprise-style vulnerability tracking process similar to ACAS → ticketing systems used in real security operations.
 
-Instead of manually reviewing scans and copy-pasting findings, this lab focuses on automation, accuracy, and workflow discipline.
+Instead of manually reviewing scan results and creating tickets by hand, this lab focuses on automation, accuracy, and operational discipline.
 
-Architecture
+---
 
-Tools & Components
+## Architecture
 
-Nessus (Basic Network & Credentialed Scans)
+### Tools & Components
+- Nessus (Basic Network & Credentialed Scans)
+- PowerShell (execution control and scan-type selection)
+- Python (CSV parsing and logic)
+- ClickUp API (task creation and tracking)
 
-PowerShell (execution & scan-type control)
+### Workflow
+1. Nessus scan is executed against lab hosts  
+2. Scan results are exported as CSV  
+3. The appropriate PowerShell script is executed based on scan type  
+4. Findings are parsed and normalized  
+5. A ClickUp task is automatically created in the correct list  
+6. Vulnerabilities are tracked for remediation and follow-up  
 
-Python (CSV parsing and logic)
+This mirrors real-world vulnerability management pipelines used in enterprise environments.
 
-ClickUp API (task creation and tracking)
+---
 
-High-Level Flow
+## Scan Types Supported
 
-Nessus scan runs against lab hosts
+### Basic Network Scan
+- Unauthenticated scanning
+- External visibility and service discovery
+- Broad coverage with lower confidence findings
 
-Scan results are exported as CSV
+### Credentialed Scan
+- Authenticated OS-level inspection
+- Patch and configuration vulnerability detection
+- Higher accuracy and severity confidence
 
-Analyst runs the appropriate PowerShell script
+Each scan type maps to a separate ClickUp list to prevent misclassification and reporting errors.
 
-Findings are parsed and normalized
+---
 
-A ClickUp task is automatically created in the correct list
-
-Findings are tracked for remediation and follow-up
-
-This mirrors how vulnerability data flows in production environments—scan → triage → ticket → remediation.
-
-Scan Types Supported
-Basic Network Scan
-
-Unauthenticated
-
-External visibility
-
-Service and exposure discovery
-
-Lower fidelity, broader scope
-
-Credentialed Scan
-
-Authenticated OS-level inspection
-
-Patch and configuration weaknesses
-
-Higher accuracy and severity confidence
-
-Each scan type is routed to a separate ClickUp list to prevent misclassification and reporting errors.
-
-Why This Exists
-
-Running vulnerability scans is easy.
-Managing vulnerabilities correctly is the hard part.
+## Purpose
+Running vulnerability scanners is easy.  
+Managing vulnerabilities correctly is not.
 
 This lab emphasizes:
-
-Proper separation of scan types
-
-Reduction of manual analyst effort
-
-Consistent tracking of findings
-
-Clear handoff to remediation
+- Separation of scan types
+- Reduction of manual analyst effort
+- Consistent vulnerability tracking
+- Clear remediation workflows
 
 The focus is on operational maturity, not just tooling.
 
-Security Considerations
+---
 
-No credentials, API keys, or tokens are stored in this repository
+## Security Notes
+- No credentials, API keys, or tokens are included
+- Configuration values are sanitized or abstracted
+- Scripts are intended for lab and educational use only
 
-Configuration values are abstracted or sanitized
+---
 
-Intended for lab and educational use only
+## Skills Demonstrated
+- Vulnerability management lifecycle understanding
+- Nessus scan analysis and interpretation
+- PowerShell automation
+- Python-based data parsing
+- REST API integration
+- Blue team operational thinking
 
-Skills Demonstrated
+---
 
-Vulnerability management lifecycle understanding
+## Future Enhancements
+- Direct Nessus API ingestion
+- CVSS-based severity thresholds
+- Automated remediation status updates
+- SIEM enrichment and correlation
 
-Nessus scan interpretation
+---
 
-PowerShell automation
-
-Python data parsing
-
-REST API integration
-
-Blue team operational thinking
-
-Future Enhancements
-
-Direct Nessus API ingestion (no manual CSV export)
-
-CVSS-based severity thresholds
-
-Automatic remediation status updates
-
-Elastic/SIEM enrichment of findings
-
-Disclaimer
-
-This project was built for learning and demonstration purposes in a controlled lab environment.
-It is not intended for use against systems without explicit authorization.
+## Disclaimer
+This project was developed for learning and demonstration purposes in a controlled lab environment.  
+Do not run vulnerability scans against systems without explicit authorization.
